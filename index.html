@@ -3,1214 +3,1469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="#071b58">
 <title>NOVEXA | Trade Beyond Limits</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#080d18;color:#f4f6fb;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:85px
+:root {
+  --blue:#1260ed;
+  --navy:#071b58;
+  --bg:#f3f6ff;
+  --ink:#111d3a;
+  --muted:#71809c;
+  --green:#159b68;
+  --red:#e34d5b;
+  --border:#e5eaf5;
 }
-header{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:20px;
-  border-bottom:1px solid #202a3b
+
+* {
+  box-sizing:border-box;
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#3688ff}
-button{cursor:pointer;font:inherit}
-.header-btn{
-  background:#17243a;border:1px solid #293b56;
-  color:white;padding:10px 13px;border-radius:10px
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
-main{padding:20px;max-width:900px;margin:auto}
-.greeting{color:#8e9bb0;font-size:14px}
-h1{font-size:27px;margin:8px 0 22px}
-.balance-card{
-  background:linear-gradient(130deg,#174b9c,#102447 70%,#111a2c);
-  border:1px solid #28569a;border-radius:20px;
-  padding:23px;margin-bottom:24px
+
+button,input,select {
+  font:inherit;
 }
+
+button {
+  cursor:pointer;
+  border:0;
+}
+
+.app {
+  max-width:1180px;
+  margin:auto;
+  padding-bottom:85px;
+}
+
+.topbar {
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 20px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid var(--border);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+}
+
+.brand-mark {
+  width:45px;
+  height:45px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#1685ff,#0644d8);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:27px;
+}
+
+.brand-name {
+  font-size:23px;
+}
+
+.brand small {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1.5px;
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.btn {
+  padding:13px 18px;
+  border-radius:11px;
+  background:var(--blue);
+  color:white;
+  font-weight:800;
+}
+
+.btn.light {
+  background:white;
+  color:var(--blue);
+  border:1px solid var(--border);
+}
+
+.icon-btn {
+  background:#f1f5ff;
+  padding:11px;
+  border-radius:10px;
+}
+
+.page {
+  display:none;
+  padding:20px;
+}
+
+.page.active {
+  display:block;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 80% 50%,#1260ed,transparent 48%),
+    linear-gradient(110deg,#06154c,#082c83 65%,#0b55cb);
+  color:white;
+  border-radius:22px;
+  padding:32px;
+  min-height:280px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"₿";
+  position:absolute;
+  right:8%;
+  top:15px;
+  font-size:190px;
+  font-weight:900;
+  opacity:.12;
+}
+
+.hero-copy {
+  max-width:560px;
+  z-index:1;
+}
+
+.eyebrow {
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:900;
+  color:#a9d7ff;
+}
+
+.hero h1 {
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.08;
+  margin:15px 0;
+}
+
+.hero h1 span {
+  color:#39a8ff;
+}
+
+.hero p {
+  color:#e0ecff;
+  line-height:1.6;
+}
+
+.hero-actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.hero .btn {
+  background:white;
+  color:#07358f;
+}
+
+.hero .btn.light {
+  background:transparent;
+  color:white;
+  border-color:#ffffff70;
+}
+
+.coin-strip {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  margin:18px 0;
+  padding:15px 8px;
+}
+
+.coin-mini {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:5px 12px;
+  border-right:1px solid var(--border);
+}
+
+.coin-mini:last-child {
+  border:0;
+}
+
+.coin-icon {
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-weight:900;
+  flex-shrink:0;
+}
+
+.btc {background:#f7931a}
+.eth {background:#6575bd}
+.sol {background:#111827}
+.bnb {background:#f3ba2f}
+.usdt {background:#20a985}
+
+.coin-mini strong {
+  display:block;
+}
+
+.coin-mini small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.positive {color:var(--green)!important}
+.negative {color:var(--red)!important}
+
+.quick-actions {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+
+.quick {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:16px 8px;
+  text-align:center;
+  font-weight:800;
+  color:var(--ink);
+}
+
+.bubble {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#eaf1ff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  margin:0 auto 8px;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:24px 4px 13px;
+}
+
+.section-head h2 {
+  margin:0;
+  font-size:24px;
+}
+
+.text-btn {
+  background:none;
+  color:var(--blue);
+  font-weight:800;
+}
+
+.market-card,.panel,.chart-panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:17px;
+}
+
+.market-row {
+  display:grid;
+  grid-template-columns:1.4fr 1fr 100px 90px;
+  gap:10px;
+  align-items:center;
+  padding:13px 4px;
+  border-bottom:1px solid #eef1f7;
+}
+
+.market-row:last-child {
+  border:0;
+}
+
+.asset {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+}
+
+.asset small {
+  display:block;
+  color:var(--muted);
+  font-weight:500;
+  margin-top:3px;
+}
+
+.price {
+  font-weight:800;
+}
+
+.change {
+  font-size:12px;
+  font-weight:800;
+  padding:7px 9px;
+  border-radius:20px;
+  background:#e6f8f0;
+  color:var(--green);
+  width:max-content;
+}
+
+.change.down {
+  background:#fff0f1;
+  color:var(--red);
+}
+
+.spark {
+  width:90px;
+  height:28px;
+}
+
+.promo {
+  margin-top:18px;
+  border-radius:18px;
+  padding:22px;
+  color:white;
+  background:linear-gradient(110deg,#07194f,#0758d5);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.promo h2 {
+  margin:0 0 7px;
+}
+
+.promo p {
+  color:#dbe8ff;
+}
+
+.promo .gift {
+  font-size:48px;
+}
+
+.page-title {
+  font-size:30px;
+  margin:5px 0;
+}
+
+.sub {
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.search {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:10px 0 15px;
+  outline:none;
+}
+
+.tabs {
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  margin-bottom:15px;
+}
+
+.tab {
+  padding:10px 15px;
+  border-radius:20px;
+  background:white;
+  border:1px solid var(--border);
+  white-space:nowrap;
+  color:var(--muted);
+  font-weight:800;
+}
+
+.tab.active {
+  background:var(--blue);
+  color:white;
+}
+
+.market-table-head,
+.market-list-row {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr .7fr;
+  gap:8px;
+  align-items:center;
+  padding:12px 4px;
+}
+
+.market-table-head {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+}
+
+.market-list-row {
+  border-top:1px solid #eef1f7;
+  padding:15px 4px;
+}
+
+.trade-grid {
+  display:grid;
+  grid-template-columns:1.3fr .85fr;
+  gap:17px;
+}
+
+.pair-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.big-price {
+  font-size:30px;
+  font-weight:900;
+  margin:10px 0;
+}
+
+.chart {
+  height:240px;
+  margin-top:15px;
+  background:linear-gradient(#f5f9ff,white);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.chart svg {
+  width:100%;
+  height:100%;
+}
+
+.timeframes {
+  display:flex;
+  gap:8px;
+  margin:12px 0;
+}
+
+.timeframes button {
+  background:#f1f4fa;
+  padding:8px 12px;
+  border-radius:8px;
+}
+
+.timeframes button.active {
+  color:var(--blue);
+  background:#e7efff;
+}
+
+.order-form label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:800;
+  margin:13px 0 6px;
+}
+
+.order-form input,
+.order-form select,
+.form-control {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:white;
+  outline:none;
+}
+
+.buy-sell {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.buy-sell button {
+  padding:12px;
+  border-radius:10px;
+  color:white;
+  font-weight:900;
+  background:var(--green);
+}
+
+.buy-sell button:last-child {
+  background:var(--red);
+}
+
+.percentages {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  margin:10px 0;
+}
+
+.percentages button {
+  padding:8px 2px;
+  border-radius:8px;
+  background:#f1f4fa;
+  font-size:12px;
+}
+
+.full {
+  width:100%;
+  margin-top:12px;
+}
+
+.balance-card {
+  background:linear-gradient(115deg,#071a55,#0757d8);
+  color:white;
+  padding:24px;
+  border-radius:18px;
+}
+
+.balance-card small {
+  color:#c7dcff;
+}
+
+.balance {
+  font-size:34px;
+  font-weight:900;
+  margin:9px 0;
+}
+
+.wallet-actions {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:16px 0;
+}
+
+.wallet-actions .quick {
+  padding:12px 4px;
+  font-size:12px;
+}
+
+.asset-line,.transaction {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 3px;
+  border-bottom:1px solid #eef1f7;
+  gap:10px;
+}
+
+.right {
+  text-align:right;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.avatar {
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#e4edff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:900;
+}
+
+.menu-item {
+  display:flex;
+  justify-content:space-between;
+  padding:17px 4px;
+  border-bottom:1px solid #eef1f7;
+  font-weight:700;
+}
+
+.menu-item span:last-child {
+  color:var(--muted);
+}
+
+.auth-box {
+  max-width:480px;
+  margin:25px auto;
+}
+
+.auth-box .panel {
+  padding:25px;
+}
+
+.auth-box h1 {
+  text-align:center;
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  z-index:20;
+  padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+}
+
+.nav-inner {
+  max-width:700px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+}
+
+.nav-item {
+  background:none;
+  color:#8290aa;
+  font-size:12px;
+  font-weight:700;
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  padding:5px;
+}
+
+.nav-icon {
+  font-size:22px;
+}
+
+.nav-item.active {
+  color:var(--blue);
+}
+
+.notice {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:14px;
+}
+
+.hidden {
+  display:none!important;
+}
+
+.toast {
+  position:fixed;
+  left:50%;
+  bottom:90px;
+  transform:translateX(-50%);
+  background:#12234b;
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  z-index:50;
+  max-width:90%;
+  text-align:center;
+}
+
+@media(max-width:700px) {
+  .topbar {
+    height:68px;
+    padding:9px 14px;
+  }
+
+  .brand-mark {
+    width:40px;
+    height:40px;
+  }
+
+  .brand-name {
+    font-size:20px;
+  }
+
+  .top-actions .desktop {
+    display:none;
+  }
+
+  .page {
+    padding:15px;
+  }
+
+  .hero {
+    padding:25px 20px;
+    min-height:270px;
+  }
+
+  .hero:after {
+    right:-2%;
+    top:60px;
+    font-size:145px;
+  }
+
+  .coin-strip {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .coin-mini {
+    border:0;
+    padding:6px;
+  }
+
+  .coin-mini:nth-child(odd) {
+    border-right:1px solid var(--border);
+  }
+
+  .quick-actions {
+    gap:8px;
+  }
+
+  .quick {
+    font-size:13px;
+    padding:13px 5px;
+  }
+
+  .market-row {
+    grid-template-columns:1.3fr .9fr 90px;
+  }
+
+  .market-row .spark {
+    display:none;
+  }
+
+  .trade-grid {
+    grid-template-columns:1fr;
+  }
+
+  .market-list-row {
+    grid-template-columns:1.4fr 1fr .9fr;
+  }
+
+  .market-list-row .trade-col,
+  .market-table-head span:last-child {
+    display:none;
+  }
+
+  .market-table-head {
+    grid-template-columns:1.4fr 1fr .9fr;
+  }
+
+  .chart {
+    height:210px;
+  }
+
   .wallet-actions {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
-}
+    gap:6px;
+  }
 
-.wallet-actions button {
-  flex: 1;
-  padding: 14px;
-  border: 1px solid #28569a;
-  border-radius: 12px;
-  background: #172b49;
-  color: #8ca6cc;
-  font-size: 14px;
-  font-weight: 600;
-  opacity: 0.7;
-}
+  .wallet-actions .quick {
+    font-size:11px;
+  }
 
-.wallet-summary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 25px;
-}
+  .balance {
+    font-size:29px;
+  }
 
-.wallet-summary > div {
-  background: #111d31;
-  border: 1px solid #263b5b;
-  border-radius: 14px;
-  padding: 16px;
-}
-
-.wallet-summary h3 {
-  color: #ffffff;
-  font-size: 16px;
-  margin: 8px 0 0;
-}
-
-.wallet-summary .balance-label {
-  color: #91a4c2;
-  font-size: 12px;
-  margin: 0;
-}
-
-#wallet .notice {
-  margin-top: 24px;
-  padding: 16px;
-  border: 1px solid #725b2a;
-  border-radius: 12px;
-  background: #292313;
-  color: #e9d49b;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-#wallet .notice p {
-  margin-bottom: 0;
-}
-.balance-label{color:#c4d8f5;font-size:14px}
-.balance{font-size:34px;font-weight:750;margin:12px 0}
-.balance small{font-size:15px;color:#c5d8f5}
-.demo{font-size:11px;color:#c5d8f5;margin-top:10px}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
-.action{
-  background:#121d30;border:1px solid #25344b;
-  padding:15px 5px;border-radius:13px;
-  color:white;text-align:center;font-size:12px
-}
-.action b{display:block;font-size:22px;margin-bottom:8px;color:#55a0ff}
-.section-title{
-  display:flex;justify-content:space-between;
-  align-items:center;margin:27px 0 14px
-}
-.section-title h2{font-size:19px}
-.section-title button{background:none;border:0;color:#58a0ff}
-.market{
-  background:#111a2a;border:1px solid #202e43;
-  border-radius:14px;padding:15px;margin-bottom:10px;
-  display:flex;align-items:center;justify-content:space-between
-}
-.coin{display:flex;align-items:center;gap:11px}
-.coin-icon{
-  width:39px;height:39px;border-radius:50%;
-  display:grid;place-items:center;background:#23344e;
-  font-weight:bold
-}
-.coin-name{font-weight:650}
-.coin-symbol{font-size:12px;color:#8e9bb0;margin-top:4px}
-.price{text-align:right;font-weight:650}
-.change{font-size:12px;color:#26cb91;margin-top:5px}
-.negative{color:#ff6575}
-.notice{
-  background:#111a2a;border:1px solid #25344b;
-  padding:17px;border-radius:14px;margin-top:25px;
-  color:#9eabc0;font-size:13px;line-height:1.6
-}
-.page{display:none}
-.page.active{display:block}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#0d1523;border-top:1px solid #253044;
-  display:flex;justify-content:space-around;
-  padding:12px 3px calc(12px + env(safe-area-inset-bottom));
-  z-index:10
-}
-.nav-item{
-  background:none;border:0;color:#8593aa;
-  font-size:10px;display:flex;flex-direction:column;
-  align-items:center;gap:5px
-}
-.nav-item b{font-size:19px}
-.nav-item.active{color:#54a0ff}
-input{
-  width:100%;padding:14px;background:#111a2a;
-  border:1px solid #293951;border-radius:10px;
-  color:white;margin:12px 0
-}
-.primary{
-  background:#287cff;color:white;border:0;
-  padding:14px;border-radius:10px;width:100%;
-  font-weight:bold;margin-top:10px
-}
-.muted{color:#91a0b7;font-size:13px;line-height:1.6}
-@media(min-width:650px){
-  main{padding:30px}
-  .balance-card{padding:30px}
-}
-  .account-profile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px;
-  margin-bottom: 22px;
-  border: 1px solid #28569a;
-  border-radius: 18px;
-  background: linear-gradient(130deg, #174b9c, #102447 70%, #111a2c);
-}
-
-.account-status {
-  display: block;
-  margin-top: 10px;
-  color: #55d69e;
-  font-size: 12px;
-}
-
-.profile-icon {
-  font-size: 32px;
-  background: #203b60;
-  padding: 12px;
-  border-radius: 50%;
-}
-
-.account-menu {
-  background: #111d31;
-  border: 1px solid #263b5b;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 24px;
-}
-
-.account-option {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 17px;
-  border-bottom: 1px solid #263b5b;
-}
-
-.account-option:last-child {
-  border-bottom: none;
-}
-
-.account-option > span {
-  font-size: 21px;
-}
-
-.account-option div {
-  flex: 1;
-}
-
-.account-option strong {
-  display: block;
-  color: #fff;
-  font-size: 14px;
-}
-
-.account-option small {
-  display: block;
-  color: #91a4c2;
-  font-size: 11px;
-  margin-top: 5px;
-}
-
-.account-option b {
-  color: #7894bd;
-  font-size: 22px;
-}
-  .market-highlight {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 17px;
-  margin: 18px 0;
-  background: #111d31;
-  border: 1px solid #263b5b;
-  border-radius: 15px;
-}
-
-.highlight-label {
-  color: #91a4c2;
-  font-size: 12px;
-}
-
-.market-highlight h3 {
-  color: #fff;
-  font-size: 15px;
-  margin: 7px 0 0;
-}
-
-.live-indicator {
-  color: #55d69e;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.explore-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin: 18px 0 24px;
-}
-
-.explore-card {
-  background: #111d31;
-  border: 1px solid #263b5b;
-  border-radius: 15px;
-  padding: 17px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.explore-card:active {
-  transform: scale(0.97);
-}
-
-.explore-card span {
-  font-size: 25px;
-}
-
-.explore-card h3 {
-  color: #fff;
-  font-size: 15px;
-  margin: 12px 0 6px;
-}
-
-.explore-card p {
-  color: #91a4c2;
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0;
-}
-
-#home .greeting {
-  letter-spacing: 2px;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-#home .notice {
-  margin-top: 22px;
-  line-height: 1.7;
-}
-  .order-book {
-  background: #111d31;
-  border: 1px solid #263b5b;
-  border-radius: 15px;
-  padding: 15px;
-  margin-bottom: 22px;
-  overflow: hidden;
-}
-
-.order-book-header,
-.order-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-  padding: 11px 4px;
-  font-size: 11px;
-  text-align: right;
-}
-
-.order-book-header {
-  color: #91a4c2;
-  border-bottom: 1px solid #263b5b;
-}
-
-.order-book-header span:first-child,
-.order-row span:first-child {
-  text-align: left;
-}
-
-.order-row {
-  color: #dce6f5;
-  border-bottom: 1px solid #1d2b40;
-}
-
-.sell-order span:first-child {
-  color: #f06478;
-}
-
-.buy-order span:first-child {
-  color: #39c991;
-}
-
-.order-book-spread {
-  text-align: center;
-  padding: 13px 5px;
-  margin: 8px 0;
-  background: #192b43;
-  border-radius: 8px;
-  color: #91a4c2;
-  font-size: 11px;
-  font-weight: bold;
-}
-  .chart-card {
-  background: #111d31;
-  border: 1px solid #263b5b;
-  border-radius: 17px;
-  padding: 16px;
-  margin: 20px 0;
-}
-
-.chart-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.chart-heading h3 {
-  color: white;
-  margin: 7px 0;
-}
-
-.chart-timeframes {
-  display: flex;
-  gap: 10px;
-  margin: 18px 0;
-}
-
-.chart-timeframes button {
-  background: #1b2b43;
-  color: #91a4c2;
-  border: none;
-  border-radius: 7px;
-  padding: 8px 14px;
-  font-size: 12px;
-}
-
-.chart-timeframes button.active {
-  background: #174b9c;
-  color: white;
-}
-
-.chart-placeholder {
-  height: 210px;
-  background: linear-gradient(180deg, #14243b, #101a2a);
-  border-radius: 10px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.chart-placeholder span {
-  color: #91a4c2;
-  font-size: 13px;
-  font-weight: bold;
-  z-index: 2;
-}
-
-.chart-placeholder small {
-  color: #647c9e;
-  margin-top: 8px;
-  z-index: 2;
-}
-
-.chart-line {
-  position: absolute;
-  width: 120%;
-  height: 2px;
-  background: #39c991;
-  transform: rotate(-12deg);
-  opacity: 0.5;
-}
-  .tradingview-chart {
-  width: 100%;
-  height: 380px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #111d31;
-  margin-top: 15px;
-}
-
-.tradingview-chart iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.chart-timeframes button {
-  cursor: pointer;
-}
-
-.chart-timeframes button.active {
-  background: #174b9c;
-  color: white;
+  .promo .gift {
+    font-size:36px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">NOVE<span>XA</span></div>
-  <button class="header-btn" onclick="showPage('account')">Account</button>
+<div class="app">
+
+<header class="topbar">
+
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div>
+      <div class="brand-name">NOVEXA</div>
+      <small>TRADE BEYOND LIMITS</small>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-btn" onclick="toast('No new notifications')">♧</button>
+    <button class="icon-btn" onclick="showPage('account')">JD⌄</button>
+    <button class="btn light desktop" onclick="showAuth('login')">Log in</button>
+    <button class="btn desktop" onclick="showAuth('signup')">Sign up</button>
+  </div>
+
 </header>
 
 <main>
 
-<section id="home" class="page active">
+<!-- HOME PAGE -->
 
-  <p class="greeting">WELCOME TO NOVEXA</p>
-  <h1>Trade beyond limits.</h1>
-  <p class="demo">Your gateway to the crypto market.</p>
+<section class="page active" id="home">
 
-  <div class="balance-card">
-    <p class="balance-label">Total portfolio balance</p>
-    <div class="balance">$12,845.60</div>
-    <p class="balance-label">Illustrative demo balance</p>
-    <p class="demo">DEMO ACCOUNT · NOT REAL MONEY</p>
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">WELCOME TO NOVEXA</div>
+
+      <h1>
+        The Future of Crypto Trading Starts
+        <span>Here.</span>
+      </h1>
+
+      <p>
+        Buy, sell and explore digital assets
+        with confidence on NOVEXA.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn" onclick="showPage('trade')">
+          Start Trading →
+        </button>
+
+        <button class="btn light" onclick="showPage('markets')">
+          Explore Markets
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div class="actions">
-    <button class="action" onclick="showPage('trade')">
-      <b>↗</b>Buy
+  <div class="coin-strip" id="coinStrip"><div class="coin-mini">Loading market prices…</div></div>
+
+  <div class="quick-actions">
+
+    <button class="quick" onclick="showPage('wallet')">
+      <div class="bubble">↓</div>
+      Deposit
     </button>
-    <button class="action" onclick="showPage('trade')">
-      <b>↙</b>Sell
+
+    <button class="quick" onclick="showPage('wallet')">
+      <div class="bubble">↑</div>
+      Withdraw
     </button>
-    <button class="action" onclick="showPage('wallet')">
-      <b>⇄</b>Swap
+
+    <button class="quick" onclick="showPage('trade')">
+      <div class="bubble">⇄</div>
+      Swap
     </button>
-    <button class="action" onclick="showPage('wallet')">
-      <b>▣</b>Wallet
+
+    <button class="quick" onclick="showPage('wallet')">
+      <div class="bubble">◷</div>
+      History
+    </button>
+
+  </div>
+
+  <div class="section-head">
+    <h2>Markets</h2>
+    <button class="text-btn" onclick="showPage('markets')">
+      View All →
     </button>
   </div>
 
-  <div class="section-title">
-    <h2>Market overview</h2>
-    <button onclick="showPage('markets')">See all →</button>
-  </div>
+  <div class="market-card" id="homeMarkets"><p class="sub">Loading market overview…</p></div>
 
-  <div class="market-highlight">
+  <div class="promo">
     <div>
-      <span class="highlight-label">Market status</span>
-      <h3>Live crypto prices</h3>
+      <h2>Join NOVEXA Today</h2>
+      <p>Explore digital assets and discover new opportunities.</p>
+
+      <button class="btn" onclick="showAuth('signup')">
+        Create Account →
+      </button>
     </div>
-    <span class="live-indicator">● LIVE DATA</span>
+
+    <div class="gift">🎁</div>
   </div>
 
-  <div id="homeMarkets"></div>
-
-  <div class="section-title">
-    <h2>Explore NOVEXA</h2>
-  </div>
-
-  <div class="explore-grid">
-    <div class="explore-card" onclick="showPage('markets')">
-      <span>📊</span>
-      <h3>Markets</h3>
-      <p>Explore cryptocurrency prices.</p>
-    </div>
-
-    <div class="explore-card" onclick="showPage('trade')">
-      <span>⚡</span>
-      <h3>Trading</h3>
-      <p>Experience simulated trading.</p>
-    </div>
-
-    <div class="explore-card" onclick="showPage('wallet')">
-      <span>💳</span>
-      <h3>My Wallet</h3>
-      <p>View your demo assets.</p>
-    </div>
-
-    <div class="explore-card" onclick="showPage('account')">
-      <span>👤</span>
-      <h3>Account</h3>
-      <p>Manage your demo profile.</p>
-    </div>
-  </div>
-
-  <div class="notice">
-    <strong style="color:white">Welcome to NOVEXA</strong>
-    <p>Monitor cryptocurrency markets and explore our simulated trading environment. Prices are provided by an external market-data service. No real transactions or deposits are supported.</p>
-  </div>
+  <p class="notice">
+    NOVEXA is a demonstration platform.
+    Prices are illustrative. No real funds or trades are processed.
+  </p>
 
 </section>
-<section id="markets" class="page">
-  <h1>Markets</h1>
-  <p class="muted">Explore live cryptocurrency prices in USD.</p>
 
-  <div class="balance-card" style="padding:16px;margin-top:20px">
-    <p class="balance-label">Market data</p>
-    <h2 style="margin-top:8px">Live crypto market</h2>
-    <p class="demo" id="lastUpdated">Updating prices...</p>
-  </div>
 
-  <input id="search" placeholder="Search Bitcoin, Ethereum..." oninput="renderMarkets()">
+<!-- MARKETS PAGE -->
 
-  <div class="actions" style="grid-template-columns:repeat(3,1fr)">
-    <button class="action" onclick="filterMarkets('all')">All assets</button>
-    <button class="action" onclick="filterMarkets('gainers')">Gainers</button>
-    <button class="action" onclick="filterMarkets('losers')">Losers</button>
-  </div>
+<section class="page" id="markets">
 
-  <div id="allMarkets"></div>
-</section>
+  <h1 class="page-title">Markets</h1>
 
-<section id="trade" class="page">
-
-  <p class="greeting">NOVEXA EXCHANGE</p>
-  <h1>Spot Trading</h1>
-  <p class="muted">Professional simulated trading interface</p>
-
-  <div class="notice">
-    <strong>DEMO TRADING</strong>
-    <p>No real orders are executed. All trades are simulations.</p>
-  </div>
-
-  <div class="trade-pair-card">
-    <div>
-      <p class="balance-label">Selected trading pair</p>
-      <h2 id="tradePairTitle">BTC / USDT</h2>
-    </div>
-    <span class="live-indicator">● MARKET DATA</span>
-  </div>
-<div class="chart-card">
-  <div class="chart-heading">
-    <div>
-      <p class="balance-label">Live market chart</p>
-      <h3 id="chartPairTitle">BTC / USDT</h3>
-    </div>
-    <span class="live-indicator">● LIVE CHART</span>
-  </div>
-
-  <div class="chart-timeframes">
-    <button class="active" onclick="setChartInterval('60',this)">1H</button>
-    <button onclick="setChartInterval('240',this)">4H</button>
-    <button onclick="setChartInterval('D',this)">1D</button>
-    <button onclick="setChartInterval('W',this)">1W</button>
-  </div>
-
-  <div id="tradingViewChart" class="tradingview-chart">
-    <p class="muted">Loading live chart...</p>
-  </div>
-
-  <p class="demo">Chart data provided by TradingView.</p>
-</div>
-
-  <div class="chart-timeframes">
-    <button class="active" type="button">1H</button>
-    <button type="button">4H</button>
-    <button type="button">1D</button>
-    <button type="button">1W</button>
-  </div>
-
-  <div class="chart-placeholder">
-    <div class="chart-line"></div>
-    <span>DEMO PRICE CHART</span>
-    <small>Chart visualization coming next</small>
-  </div>
-</div>
-  <div class="section-title">
-    <h2>Trading pair</h2>
-  </div>
-
-  <select id="pair" onchange="updateTradePair()" style="width:100%;padding:15px;background:#111a2a;color:white;border:1px solid #263b5b;border-radius:12px">
-    <option>BTC / USDT</option>
-    <option>ETH / USDT</option>
-    <option>SOL / USDT</option>
-    <option>BNB / USDT</option>
-  </select>
-
-  <div class="trade-price-card">
-    <p class="balance-label">Current market price</p>
-    <h2 id="tradeCurrentPrice">Loading...</h2>
-    <p class="demo">External market data · USD</p>
-  </div>
-
-  <div class="section-title">
-    <h2>Order type</h2>
-  </div>
-
-  <div class="order-type">
-    <button type="button" class="order-tab active">Market</button>
-    <button type="button" class="order-tab" disabled>Limit (Coming soon)</button>
-  </div>
-
-  <div class="section-title">
-    <h2>Order amount (USDT)</h2>
-  </div>
+  <p class="sub">
+    Explore digital assets and market movements.
+  </p>
 
   <input
-    id="amount"
-    type="number"
-    min="0"
-    step="any"
-    placeholder="Enter amount in USDT"
+    class="search"
+    id="marketSearch"
+    placeholder="⌕ Search coins..."
+    oninput="renderMarkets()"
   >
 
-  <div class="trade-buttons">
-    <button class="primary buy-button" onclick="tradeDemo('BUY')">
-      Buy
+  <div class="tabs">
+
+    <button class="tab active" onclick="setMarketTab('All',this)">
+      All Assets
     </button>
 
-    <button class="primary sell-button" onclick="tradeDemo('SELL')">
-      Sell
+    <button class="tab" onclick="setMarketTab('Gainers',this)">
+      Top Gainers
     </button>
-  </div>
-<div class="section-title">
-  <h2>Order Book</h2>
-  <span class="demo">SIMULATED</span>
-</div>
 
-<div class="order-book">
-  <div class="order-book-header">
-    <span>Price (USD)</span>
-    <span>Amount</span>
-    <span>Total</span>
+    <button class="tab" onclick="setMarketTab('Losers',this)">
+      Top Losers
+    </button>
+
   </div>
 
-  <div class="order-row sell-order">
-    <span>60,250.00</span>
-    <span>0.025 BTC</span>
-    <span>1,506.25</span>
-  </div>
+  <div class="panel">
 
-  <div class="order-row sell-order">
-    <span>60,180.00</span>
-    <span>0.018 BTC</span>
-    <span>1,083.24</span>
-  </div>
+    <div class="balance-card">
+      <small>Total Market Cap (Demo)</small>
+      <div class="balance">$2.48T</div>
+      <b class="positive">▲ 1.52%</b>
+    </div>
 
-  <div class="order-row sell-order">
-    <span>60,100.00</span>
-    <span>0.032 BTC</span>
-    <span>1,923.20</span>
-  </div>
+    <div class="market-table-head">
+      <span>Asset</span>
+      <span>Price</span>
+      <span>24h Change</span>
+      <span></span>
+    </div>
 
-  <div class="order-book-spread">
-    Simulated market depth
-  </div>
+    <div id="marketList"></div>
 
-  <div class="order-row buy-order">
-    <span>59,950.00</span>
-    <span>0.041 BTC</span>
-    <span>2,457.95</span>
-  </div>
-
-  <div class="order-row buy-order">
-    <span>59,880.00</span>
-    <span>0.030 BTC</span>
-    <span>1,796.40</span>
-  </div>
-
-  <div class="order-row buy-order">
-    <span>59,800.00</span>
-    <span>0.022 BTC</span>
-    <span>1,315.60</span>
-  </div>
-</div>
-  <div class="trade-estimate">
-    <p class="balance-label">Order information</p>
-    <p>Order execution: <strong>Simulation only</strong></p>
-    <p>Trading fees: <strong>Not calculated</strong></p>
-  </div>
-
-  <p id="tradeMessage" class="muted" style="margin-top:15px"></p>
-
-  <div class="notice">
-    <strong>Trading risk notice</strong>
-    <p>This interface is a prototype. No real cryptocurrency is bought or sold, and no funds are transferred.</p>
   </div>
 
 </section>
 
-<section id="wallet" class="page">
-  <h1>My Wallet</h1>
-  <p class="demo">Manage your NOVEXA demo assets</p>
+
+<!-- TRADE PAGE -->
+
+<section class="page" id="trade">
+
+  <h1 class="page-title">Trade</h1>
+
+  <p class="sub">
+    Demo trading interface · Spot Market
+  </p>
+
+  <div class="trade-grid">
+
+    <div class="chart-panel">
+
+      <div class="pair-head">
+
+        <div>
+          <b id="tradePair">BTC / USDT</b>
+
+          <div class="big-price" id="tradePrice">
+            $67,420.00
+          </div>
+
+          <b class="positive" id="tradeChange">
+            ▲ 2.41%
+          </b>
+        </div>
+
+        <select
+          class="form-control"
+          style="width:110px"
+          id="pairSelect"
+          onchange="changePair()"
+        >
+          <option>BTC</option>
+          <option>ETH</option>
+          <option>SOL</option>
+          <option>BNB</option>
+          <option>USDT</option>
+        </select>
+
+      </div>
+
+      <div class="timeframes">
+        <button>1m</button>
+        <button>15m</button>
+        <button class="active">1h</button>
+        <button>4h</button>
+        <button>1D</button>
+      </div>
+
+      <div class="chart">
+
+        <svg viewBox="0 0 600 230" preserveAspectRatio="none">
+
+          <defs>
+            <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#1684ff" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#1684ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <path
+            d="M0 180 L35 160 L65 171 L95 130 L125 143 L155 108 L185 126 L215 88 L245 112 L275 75 L305 95 L335 63 L365 85 L395 52 L425 71 L455 40 L485 59 L515 28 L545 48 L575 20 L600 32 L600 230 L0 230Z"
+            fill="url(#area)"
+          />
+
+          <polyline
+            points="0,180 35,160 65,171 95,130 125,143 155,108 185,126 215,88 245,112 275,75 305,95 335,63 365,85 395,52 425,71 455,40 485,59 515,28 545,48 575,20 600,32"
+            fill="none"
+            stroke="#1684ff"
+            stroke-width="3"
+          />
+
+        </svg>
+
+      </div>
+
+      <div class="section-head">
+        <h2 style="font-size:19px">Order Book</h2>
+        <span class="sub">Recent Trades</span>
+      </div>
+
+      <div class="asset-line">
+        <span class="negative">$67,418.50</span>
+        <span>0.832 BTC</span>
+        <b>$56,108</b>
+      </div>
+
+      <div class="asset-line">
+        <span class="positive">$67,420.00</span>
+        <span>0.421 BTC</span>
+        <b>$28,382</b>
+      </div>
+
+    </div>
+
+
+    <div class="chart-panel order-form">
+
+      <h2>Place Order</h2>
+
+      <div class="buy-sell">
+        <button id="buyBtn" onclick="setSide('buy')">
+          Buy
+        </button>
+
+        <button id="sellBtn" onclick="setSide('sell')">
+          Sell
+        </button>
+      </div>
+
+      <label>Order Type</label>
+
+      <select>
+        <option>Market Order</option>
+        <option>Limit Order</option>
+      </select>
+
+      <label>Price (USDT)</label>
+
+      <input id="orderPrice" value="67420.00" readonly>
+
+      <label>
+        Amount (<span id="amountCoin">BTC</span>)
+      </label>
+
+      <input
+        id="amount"
+        type="number"
+        placeholder="0.00"
+        oninput="calcTotal()"
+      >
+
+      <div class="percentages">
+        <button onclick="setAmount(25)">25%</button>
+        <button onclick="setAmount(50)">50%</button>
+        <button onclick="setAmount(75)">75%</button>
+        <button onclick="setAmount(100)">100%</button>
+      </div>
+
+      <label>Total (USDT)</label>
+
+      <input id="total" value="0.00" readonly>
+
+      <button class="btn full" id="submitOrder" onclick="placeOrder()">
+        Buy BTC
+      </button>
+
+      <p class="notice">
+        Demo only. No real trades are processed.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WALLET PAGE -->
+
+<section class="page" id="wallet">
+
+  <h1 class="page-title">My Wallet</h1>
+
+  <p class="sub">
+    Overview of your assets and transactions.
+  </p>
 
   <div class="balance-card">
-    <p class="balance-label">Total estimated balance</p>
-    <div class="balance">$12,845.60</div>
-    <p class="demo">SIMULATED FUNDS ONLY</p>
+
+    <small>Total Assets</small>
+
+    <div class="balance" id="walletTotal">$12,845.60 <span style="font-size:14px">USD</span></div>
+
+    <b style="color:#9ff0ca">
+      ▲ 2.41% (+$302.18)
+    </b>
+
   </div>
 
   <div class="wallet-actions">
-    <button type="button" disabled>＋ Deposit</button>
-    <button type="button" disabled>－ Withdraw</button>
+
+    <button class="quick" onclick="toast('Demo deposit feature')">
+      <div class="bubble">↓</div>
+      Deposit
+    </button>
+
+    <button class="quick" onclick="toast('Demo withdrawal feature')">
+      <div class="bubble">↑</div>
+      Withdraw
+    </button>
+
+    <button class="quick" onclick="showPage('trade')">
+      <div class="bubble">⇄</div>
+      Swap
+    </button>
+
+    <button class="quick" onclick="toast('Demo transaction history')">
+      <div class="bubble">◷</div>
+      History
+    </button>
+
   </div>
 
-  <div class="wallet-summary">
-    <div>
-      <p class="balance-label">Available balance</p>
-      <h3>$12,845.60</h3>
+  <div class="panel">
+
+    <div class="section-head">
+      <h2 style="font-size:21px">My Assets</h2>
+      <button class="text-btn" onclick="showPage('markets')">
+        View All →
+      </button>
     </div>
-    <div>
-      <p class="balance-label">Assets held</p>
-      <h3>Demo portfolio</h3>
-    </div>
+
+    <div id="walletAssets"></div>
+
   </div>
 
-  <div class="section-title">
-    <h2>Your assets</h2>
+  <div class="panel" style="margin-top:16px">
+    <h2>Recent Transactions</h2>
+    <div id="transactionList"><p class="sub">Your demo transactions will appear here.</p></div>
   </div>
 
-  <div id="walletAssets"></div>
-
-  <div class="notice">
-    <strong>Demo wallet notice</strong>
-    <p>Deposits and withdrawals are currently disabled. Do not send cryptocurrency to this demo website.</p>
-  </div>
 </section>
 
-<section id="account" class="page">
-  <h1>My Account</h1>
-  <p class="demo">Manage your NOVEXA profile and preferences</p>
 
-  <div class="market account-profile">
-    <div>
-      <div class="coin-name">NOVEXA User</div>
-      <div class="coin-symbol">Demo account</div>
-      <span class="account-status">● Active demo profile</span>
-    </div>
-    <span class="profile-icon">👤</span>
-  </div>
+<!-- ACCOUNT PAGE -->
 
-  <div class="section-title">
-    <h2>Account overview</h2>
-  </div>
+<section class="page" id="account">
 
-  <div class="wallet-summary">
-    <div>
-      <p class="balance-label">Account type</p>
-      <h3>Demo</h3>
-    </div>
-    <div>
-      <p class="balance-label">Verification</p>
-      <h3>Not verified</h3>
-    </div>
-  </div>
+  <h1 class="page-title">My Account</h1>
 
-  <div class="section-title">
-    <h2>Account settings</h2>
-  </div>
+  <p class="sub">
+    Manage your profile and preferences.
+  </p>
 
-  <div class="account-menu">
-    <div class="account-option">
-      <span>👤</span>
+  <div class="panel">
+
+    <div class="profile">
+
+      <div class="avatar">JD</div>
+
       <div>
-        <strong>Personal information</strong>
-        <small>Manage your profile details</small>
+        <b>Demo User</b>
+        <div class="sub">user@novexa.demo</div>
+        <span class="change">✓ Demo Account</span>
       </div>
-      <b>›</b>
+
     </div>
 
-    <div class="account-option">
-      <span>🔐</span>
-      <div>
-        <strong>Security settings</strong>
-        <small>Security features coming soon</small>
-      </div>
-      <b>›</b>
+    <div class="balance-card">
+      <small>Referral Code</small>
+      <h2>NOVEXA2026</h2>
+
+      <button class="btn" onclick="copyReferral()">
+        Copy Code
+      </button>
     </div>
 
-    <div class="account-option">
-      <span>🪪</span>
-      <div>
-        <strong>Identity verification</strong>
-        <small>Coming soon</small>
+    <div style="margin-top:12px">
+
+      <div class="menu-item" onclick="toast('Security settings demo')">
+        🛡 Account Security <span>›</span>
       </div>
-      <b>›</b>
+
+      <div class="menu-item" onclick="toast('Verification unavailable in demo')">
+        ✓ KYC Verification <span>›</span>
+      </div>
+
+      <div class="menu-item" onclick="toast('Notification preferences demo')">
+        ♧ Notifications <span>›</span>
+      </div>
+
+      <div class="menu-item" onclick="toast('Invite feature demo')">
+        ♧ Invite Friends <span>›</span>
+      </div>
+
+      <div class="menu-item" onclick="toast('Help Centre coming soon')">
+        ? Help Centre <span>›</span>
+      </div>
+
+      <div class="menu-item" onclick="toast('NOVEXA front-end demo')">
+        ⓘ About NOVEXA <span>›</span>
+      </div>
+
+      <div
+        class="menu-item"
+        style="color:var(--red)"
+        onclick="showAuth('login')"
+      >
+        ⇥ Log Out <span>›</span>
+      </div>
+
     </div>
 
-    <div class="account-option">
-      <span>💬</span>
-      <div>
-        <strong>Help and support</strong>
-        <small>Support information coming soon</small>
-      </div>
-      <b>›</b>
-    </div>
-
-    <div class="account-option">
-      <span>📄</span>
-      <div>
-        <strong>Terms and privacy</strong>
-        <small>Legal information coming soon</small>
-      </div>
-      <b>›</b>
-    </div>
   </div>
 
-  <div class="notice">
-    <strong>NOVEXA Demo Account</strong>
-    <p>This is a demonstration profile. No real personal information or account security settings are connected yet.</p>
+</section>
+
+
+<!-- LOGIN AND REGISTRATION -->
+
+<section class="page" id="auth">
+
+  <div class="auth-box">
+
+    <div class="panel">
+
+      <div class="brand" style="justify-content:center">
+        <div class="brand-mark">N</div>
+        <div class="brand-name">NOVEXA</div>
+      </div>
+
+      <div id="loginForm">
+
+        <h1>Welcome Back</h1>
+
+        <p class="sub" style="text-align:center">
+          Log in to your NOVEXA account
+        </p>
+
+        <label>Email Address</label>
+
+        <input
+          class="form-control"
+          type="email"
+          placeholder="name@example.com"
+        >
+
+        <label>Password</label>
+
+        <input
+          class="form-control"
+          type="password"
+          placeholder="Enter password"
+        >
+
+        <button
+          class="btn full"
+          onclick="toast('Demo login only. No account system connected.')"
+        >
+          Log In
+        </button>
+
+        <p class="notice" style="text-align:center">
+          Don't have an account?
+
+          <button class="text-btn" onclick="showAuth('signup')">
+            Sign up
+          </button>
+        </p>
+
+      </div>
+
+
+      <div id="signupForm" class="hidden">
+
+        <h1>Create Account</h1>
+
+        <p class="sub" style="text-align:center">
+          Join NOVEXA today
+        </p>
+
+        <label>Full Name</label>
+
+        <input
+          class="form-control"
+          placeholder="Your full name"
+        >
+
+        <label>Email Address</label>
+
+        <input
+          class="form-control"
+          type="email"
+          placeholder="name@example.com"
+        >
+
+        <label>Phone Number</label>
+
+        <input
+          class="form-control"
+          type="tel"
+          placeholder="+234"
+        >
+
+        <label>Password</label>
+
+        <input
+          class="form-control"
+          type="password"
+          placeholder="Create password"
+        >
+
+        <label>
+          <input type="checkbox" style="width:auto">
+          I agree to the Terms and Privacy Policy
+        </label>
+
+        <button
+          class="btn full"
+          onclick="toast('Demo registration only. No account created.')"
+        >
+          Create Account
+        </button>
+
+        <p class="notice" style="text-align:center">
+          Already have an account?
+
+          <button class="text-btn" onclick="showAuth('login')">
+            Log in
+          </button>
+        </p>
+
+      </div>
+
+      <button class="btn light full" onclick="showPage('home')">
+        Back to Home
+      </button>
+
+    </div>
+
   </div>
+
 </section>
 
 </main>
 
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
-  <button class="nav-item" onclick="showPage('markets',this)"><b>▥</b>Markets</button>
-  <button class="nav-item" onclick="showPage('trade',this)"><b>⇄</b>Trade</button>
-  <button class="nav-item" onclick="showPage('wallet',this)"><b>▣</b>Wallet</button>
-  <button class="nav-item" onclick="showPage('account',this)"><b>☻</b>Account</button>
+
+  <div class="nav-inner">
+
+    <button class="nav-item active" data-page="home" onclick="showPage('home')">
+      <span class="nav-icon">⌂</span>
+      Home
+    </button>
+
+    <button class="nav-item" data-page="markets" onclick="showPage('markets')">
+      <span class="nav-icon">▥</span>
+      Markets
+    </button>
+
+    <button class="nav-item" data-page="trade" onclick="showPage('trade')">
+      <span class="nav-icon">⇄</span>
+      Trade
+    </button>
+
+    <button class="nav-item" data-page="wallet" onclick="showPage('wallet')">
+      <span class="nav-icon">▣</span>
+      Wallet
+    </button>
+
+    <button class="nav-item" data-page="account" onclick="showPage('account')">
+      <span class="nav-icon">◉</span>
+      Account
+    </button>
+
+  </div>
+
 </nav>
 
+<div id="toast" class="toast hidden"></div>
+
+
 <script>
-const coins = [
-{id:'bitcoin',name:'Bitcoin',symbol:'BTC',icon:'₿'},
-{id:'ethereum',name:'Ethereum',symbol:'ETH',icon:'Ξ'},
-{id:'solana',name:'Solana',symbol:'SOL',icon:'◎'},
-{id:'binancecoin',name:'BNB',symbol:'BNB',icon:'◆'},
-{id:'tether',name:'Tether',symbol:'USDT',icon:'₮'},
-{id:'usd-coin',name:'USD Coin',symbol:'USDC',icon:'＄'},
-{id:'ripple',name:'XRP',symbol:'XRP',icon:'✕'},
-{id:'dogecoin',name:'Dogecoin',symbol:'DOGE',icon:'Ð'},
-{id:'cardano',name:'Cardano',symbol:'ADA',icon:'₳'},
-{id:'tron',name:'TRON',symbol:'TRX',icon:'T'},
-{id:'avalanche-2',name:'Avalanche',symbol:'AVAX',icon:'🔺'},
-{id:'chainlink',name:'Chainlink',symbol:'LINK',icon:'🔗'},
-{id:'polkadot',name:'Polkadot',symbol:'DOT',icon:'●'},
-{id:'litecoin',name:'Litecoin',symbol:'LTC',icon:'Ł'},
-{id:'shiba-inu',name:'Shiba Inu',symbol:'SHIB',icon:'🐕'},
-{id:'bitcoin-cash',name:'Bitcoin Cash',symbol:'BCH',icon:'₿'},
-{id:'stellar',name:'Stellar',symbol:'XLM',icon:'✦'},
-{id:'near',name:'NEAR Protocol',symbol:'NEAR',icon:'Ⓝ'},
-{id:'uniswap',name:'Uniswap',symbol:'UNI',icon:'🦄'},
-{id:'sui',name:'Sui',symbol:'SUI',icon:'💧'}
+'use strict';
+const coins=[
+ {s:'BTC',n:'Bitcoin',p:67420,c:2.41,icon:'₿',cls:'btc'},
+ {s:'ETH',n:'Ethereum',p:3520,c:1.82,icon:'◆',cls:'eth'},
+ {s:'SOL',n:'Solana',p:148.60,c:-0.65,icon:'≋',cls:'sol'},
+ {s:'BNB',n:'BNB',p:602.30,c:.92,icon:'◆',cls:'bnb'},
+ {s:'USDT',n:'Tether',p:1,c:.01,icon:'₮',cls:'usdt'}
 ];
-
-let prices = {};
-let marketFilter = 'all';
-
-function showPage(id, button) {
-  document.querySelectorAll('.page').forEach(p => {
-    p.classList.remove('active');
-  });
-
-  const page = document.getElementById(id);
-  if (page) page.classList.add('active');
-
-  document.querySelectorAll('.nav-item').forEach(b => {
-    b.classList.remove('active');
-  });
-
-  if (button) {
-    button.classList.add('active');
-  } else {
-    document.querySelectorAll('.nav-item').forEach(b => {
-      if (b.textContent.toLowerCase().includes(id)) {
-        b.classList.add('active');
-      }
-    });
-  }
-if (id === 'trade') {
-  setTimeout(renderTradingViewChart, 300);
-}
-  window.scrollTo(0, 0);
-}
-
-function money(n) {
-  return '$' + Number(n).toLocaleString('en-US', {
-    maximumFractionDigits: 4
-  });
-}
-
-function updateTradePair() {
-  const pair = document.getElementById('pair');
-  if (!pair) return;
-
-  const selectedPair = pair.value;
-  const symbol = selectedPair.split('/')[0].trim().toUpperCase();
-
-  const coin = coins.find(c =>
-    c.symbol.toUpperCase() === symbol
-  );
-
-  const title = document.getElementById('tradePairTitle');
-  const chartTitle = document.getElementById('chartPairTitle');
-  const priceDisplay = document.getElementById('tradeCurrentPrice');
-
-  if (title) title.textContent = selectedPair;
-  if (chartTitle) chartTitle.textContent = selectedPair;
-renderTradingViewChart();
-  if (!coin || !prices[coin.id]) {
-    if (priceDisplay) priceDisplay.textContent = 'Price unavailable';
-    return;
-  }
-
-  if (priceDisplay) {
-    priceDisplay.textContent = money(prices[coin.id].usd);
-  }
-}
-
-function filterMarkets(filter) {
-  marketFilter = filter;
-  renderMarkets();
-}
-
-function renderMarkets() {
-  const query = (
-    document.getElementById('search')?.value || ''
-  ).toLowerCase();
-
-  const matchingCoins = coins.filter(c =>
-    c.name.toLowerCase().includes(query) ||
-    c.symbol.toLowerCase().includes(query)
-  );
-
-  const sortedCoins = [...matchingCoins];
-
-  if (marketFilter === 'gainers') {
-    sortedCoins.sort((a, b) =>
-      (prices[b.id]?.change || 0) -
-      (prices[a.id]?.change || 0)
-    );
-  }
-
-  if (marketFilter === 'losers') {
-    sortedCoins.sort((a, b) =>
-      (prices[a.id]?.change || 0) -
-      (prices[b.id]?.change || 0)
-    );
-  }
-
-  const compactUSD = value => {
-    if (value == null || !Number.isFinite(Number(value))) {
-      return '—';
-    }
-
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      notation: 'compact',
-      maximumFractionDigits: 2
-    }).format(value);
-  };
-
-  const createMarketHTML = coinList => coinList.map(c => {
-    const p = prices[c.id];
-
-    return `<div class="market">
-      <div class="coin">
-        <div class="coin-icon">${c.icon}</div>
-        <div>
-          <div class="coin-name">${c.name}</div>
-          <div class="coin-symbol">${c.symbol}</div>
-        </div>
-      </div>
-
-      <div class="price">
-        ${p ? money(p.usd) : 'Loading...'}
-
-        <div class="change ${p && p.change < 0 ? 'negative' : ''}">
-          ${p ? (p.change > 0 ? '+' : '') +
-          p.change.toFixed(2) + '%' : '—'}
-        </div>
-
-        <div style="font-size:10px;color:#9299a8;margin-top:5px;line-height:1.8;">
-          Market Cap: ${p ? compactUSD(p.marketCap) : '—'}<br>
-          24H Volume: ${p ? compactUSD(p.volume) : '—'}
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-
-  const allMarkets = document.getElementById('allMarkets');
-  if (allMarkets) {
-    allMarkets.innerHTML = createMarketHTML(sortedCoins);
-  }
-
-  const homeMarkets = document.getElementById('homeMarkets');
-  if (homeMarkets) {
-    homeMarkets.innerHTML = createMarketHTML(coins.slice(0, 8));
-  }
-
-  const walletAssets = document.getElementById('walletAssets');
-  if (walletAssets) {
-    walletAssets.innerHTML = createMarketHTML(coins.slice(0, 8));
-  }
-}
-
-async function loadPrices() {
-  try {
-    const ids = coins.map(c => c.id).join(',');
-
-    const url =
-      'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=' +
-      encodeURIComponent(ids) +
-      '&price_change_percentage=24h';
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error('CoinGecko error: ' + response.status);
-    }
-
-    const data = await response.json();
-
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error('No market data returned');
-    }
-
-    data.forEach(coin => {
-      prices[coin.id] = {
-        usd: coin.current_price,
-        change: coin.price_change_percentage_24h || 0,
-        marketCap: coin.market_cap || 0,
-        volume: coin.total_volume || 0
-      };
-    });
-
-    const updated = document.getElementById('lastUpdated');
-
-    if (updated) {
-      updated.textContent =
-        'Last updated: ' + new Date().toLocaleTimeString();
-    }
-
-    renderMarkets();
-    updateTradePair();
-let chartInterval = '60';
-
-function renderTradingViewChart() {
-  const container = document.getElementById('tradingViewChart');
-  const pair = document.getElementById('pair');
-
-  if (!container || !pair) return;
-
-  const symbol = pair.value.split('/')[0].trim();
-
-  const tradingSymbols = {
-    BTC: 'BINANCE:BTCUSDT',
-    ETH: 'BINANCE:ETHUSDT',
-    SOL: 'BINANCE:SOLUSDT',
-    BNB: 'BINANCE:BNBUSDT'
-  };
-
-  const selectedSymbol = tradingSymbols[symbol];
-
-  if (!selectedSymbol) return;
-
-  container.innerHTML = '';
-
-  const widget = document.createElement('script');
-
-  widget.type = 'text/javascript';
-  widget.async = true;
-
-  widget.src =
-    'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-
-  widget.innerHTML = JSON.stringify({
-    autosize: true,
-    symbol: selectedSymbol,
-    interval: chartInterval,
-    timezone: 'Etc/UTC',
-    theme: 'dark',
-    style: '1',
-    locale: 'en',
-    allow_symbol_change: false,
-    calendar: false,
-    hide_side_toolbar: true,
-    hide_top_toolbar: false,
-    hide_legend: false,
-    hide_volume: false,
-    save_image: false,
-    backgroundColor: '#111d31',
-    gridColor: 'rgba(255,255,255,0.05)',
-    withdateranges: true,
-    support_host: 'https://www.tradingview.com'
-  });
-
-  container.appendChild(widget);
-}
-
-function setChartInterval(interval, button) {
-  chartInterval = interval;
-
-  document.querySelectorAll('.chart-timeframes button')
-    .forEach(btn => btn.classList.remove('active'));
-
-  button.classList.add('active');
-
-  renderTradingViewChart();
-}
-  } catch (error) {
-    console.error('NOVEXA market error:', error);
-
-    const message =
-      'Market prices temporarily unavailable. Please refresh shortly.';
-
-    const home = document.getElementById('homeMarkets');
-    const market = document.getElementById('allMarkets');
-
-    if (home) home.textContent = message;
-    if (market) market.textContent = message;
-
-    const updated = document.getElementById('lastUpdated');
-    if (updated) updated.textContent = 'Unable to update prices';
-  }
-}
-
-function tradeDemo(side) {
-  const amount = Number(document.getElementById('amount').value);
-  const pair = document.getElementById('pair').value;
-  const message = document.getElementById('tradeMessage');
-
-  if (!amount || amount <= 0) {
-    message.textContent = 'Please enter a valid amount.';
-    return;
-  }
-
-  const symbol = pair.split('/')[0].trim().toUpperCase();
-  const coin = coins.find(c => c.symbol.toUpperCase() === symbol);
-  const priceData = coin ? prices[coin.id] : null;
-
-  if (!priceData || !priceData.usd) {
-    message.textContent = 'Live price unavailable. Please try again.';
-    return;
-  }
-
-  const price = priceData.usd;
-  const quantity = amount / price;
-
-  const confirmation = confirm(
-    'NOVEXA ORDER PREVIEW\n\n' +
-    'Order: ' + side.toUpperCase() + '\n' +
-    'Pair: ' + pair + '\n' +
-    'Amount: ' + money(amount) + '\n' +
-    'Estimated quantity: ' + quantity.toFixed(8) + ' ' + symbol + '\n' +
-    'Price: ' + money(price) + '\n\n' +
-    'This is a simulation only. No real order will be placed.\n\n' +
-    'Continue?'
-  );
-
-  if (confirmation) {
-    message.textContent =
-      side.toUpperCase() + ' order preview confirmed! ' +
-      quantity.toFixed(8) + ' ' + symbol +
-      ' for approximately ' + money(amount) +
-      '. Demo only — no real trade executed.';
-  } else {
-    message.textContent = 'Order preview cancelled.';
-  }
-}
-
-renderMarkets();
-loadPrices();
-setInterval(loadPrices, 60000);
+const KEY='novexa_demo_wallet_v2', START=12845.60, FEE=.001;
+let marketTab='All',side='buy',current='BTC',toastTimer;
+const seed=()=>({cash:START,holdings:{BTC:0,ETH:0,SOL:0,BNB:0},history:[]});
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
+if(!state.holdings)state.holdings={BTC:0,ETH:0,SOL:0,BNB:0};
+if(typeof state.cash!=='number')state.cash=START;if(!Array.isArray(state.history))state.history=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Could not save demo wallet',e)}}
+function money(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function qty(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:8})}
+function coinIcon(c){return `<span class="coin-icon ${c.cls}">${c.icon}</span>`}
+function asset(s){return coins.find(c=>c.s===s)||coins[0]}
+function totalValue(){return state.cash+['BTC','ETH','SOL','BNB'].reduce((v,s)=>v+(state.holdings[s]||0)*asset(s).p,0)}
+function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2800)}
+function renderStrip(){const el=document.getElementById('coinStrip');if(!el)return;el.innerHTML=coins.slice(0,4).map(c=>`<div class="coin-mini">${coinIcon(c)}<div><strong>${c.s}</strong><small>${money(c.p)} <b class="${c.c>=0?'positive':'negative'}">${c.c>=0?'▲':'▼'} ${Math.abs(c.c).toFixed(2)}%</b></small></div></div>`).join('')}
+function renderHome(){const el=document.getElementById('homeMarkets');if(!el)return;el.innerHTML=coins.map(c=>`<div class="market-row"><div class="asset">${coinIcon(c)}<div>${c.n}<small>${c.s}</small></div></div><div class="price">${money(c.p)}</div><span class="change ${c.c<0?'down':''}">${c.c>=0?'▲':'▼'} ${Math.abs(c.c).toFixed(2)}%</span><svg class="spark" viewBox="0 0 100 28"><polyline points="${c.c<0?'0,7 15,14 28,9 42,19 56,11 70,23 84,15 100,21':'0,22 15,17 28,20 42,11 56,15 70,6 84,10 100,2'}" fill="none" stroke="${c.c<0?'#e34d5b':'#159b68'}" stroke-width="2.5"/></svg></div>`).join('')}
+function renderMarkets(){const q=(document.getElementById('marketSearch')?.value||'').toLowerCase();let arr=coins.filter(c=>(c.s+c.n).toLowerCase().includes(q));if(marketTab==='Gainers')arr=arr.filter(c=>c.c>0).sort((a,b)=>b.c-a.c);if(marketTab==='Losers')arr=arr.filter(c=>c.c<0).sort((a,b)=>a.c-b.c);const el=document.getElementById('marketList');if(!el)return;el.innerHTML=arr.map(c=>`<div class="market-list-row"><div class="asset">${coinIcon(c)}<div>${c.n}<small>${c.s}</small></div></div><b>${money(c.p)}</b><span class="change ${c.c<0?'down':''}">${c.c>=0?'▲':'▼'} ${Math.abs(c.c).toFixed(2)}%</span><span class="trade-col"><button class="btn" style="padding:8px 12px" onclick="selectTrade('${c.s}')">Trade</button></span></div>`).join('')||'<p>No matching assets found.</p>'}
+function setMarketTab(t,el){marketTab=t;document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderMarkets()}
+function renderWallet(){const total=totalValue();const w=document.getElementById('walletTotal');if(w)w.innerHTML=money(total)+' <span style="font-size:14px">USD</span>';const h=document.getElementById('walletAssets');if(h){const rows=[{s:'USDT',n:'Tether',amount:state.cash},...['BTC','ETH','SOL','BNB'].map(s=>({s,n:asset(s).n,amount:state.holdings[s]||0}))];h.innerHTML=rows.map(x=>`<div class="asset-line"><div class="asset">${coinIcon(asset(x.s))}<div>${x.n}<small>${x.s}</small></div></div><div class="right"><b>${qty(x.amount)} ${x.s}</b><small class="sub" style="display:block">${money(x.amount*asset(x.s).p)}</small></div></div>`).join('')}const t=document.getElementById('transactionList');if(t)t.innerHTML=state.history.length?state.history.slice(0,12).map(x=>`<div class="transaction"><span><b>${x.side} ${x.symbol}</b><br><small>${x.date} · Demo · Fee ${money(x.fee)}</small></span><b class="${x.side==='BUY'?'positive':'negative'}">${x.side==='BUY'?'+':'−'}${qty(x.qty)} ${x.symbol}<br><small>${money(x.total)} USDT</small></b></div>`).join(''):'<p class="sub">No transactions yet. Your demo trades will appear here.</p>';const homeBalance=document.querySelector('#home .balance');if(homeBalance)homeBalance.textContent=money(total)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id)?.classList.add('active');document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===id));if(id==='markets')renderMarkets();if(id==='wallet')renderWallet();window.scrollTo({top:0,behavior:'smooth'})}
+function showAuth(which){showPage('auth');document.getElementById('loginForm').classList.toggle('hidden',which!=='login');document.getElementById('signupForm').classList.toggle('hidden',which!=='signup')}
+function selectTrade(s){if(s==='USDT')return toast('USDT is the quote balance. Choose another asset.');current=s;document.getElementById('pairSelect').value=s;changePair();showPage('trade')}
+function changePair(){current=document.getElementById('pairSelect').value;if(current==='USDT')current='BTC';const c=asset(current);document.getElementById('pairSelect').value=current;document.getElementById('tradePair').textContent=current+' / USDT';document.getElementById('tradePrice').textContent=money(c.p);const ch=document.getElementById('tradeChange');ch.textContent=(c.c>=0?'▲ ':'▼ ')+Math.abs(c.c).toFixed(2)+'%';ch.className=c.c>=0?'positive':'negative';document.getElementById('orderPrice').value=c.p.toFixed(2);document.getElementById('amountCoin').textContent=current;document.getElementById('amount').value='';calcTotal();setSide(side)}
+function setSide(s){side=s;document.getElementById('buyBtn').className=s==='buy'?'selected-buy':'';document.getElementById('sellBtn').className=s==='sell'?'selected-sell':'';document.getElementById('submitOrder').textContent=(s==='buy'?'Buy ':'Sell ')+current;calcTotal()}
+function calcTotal(){const c=asset(current),a=Number(document.getElementById('amount')?.value)||0;document.getElementById('total').value=(a*c.p).toFixed(2)}
+function setAmount(percent){const c=asset(current),available=side==='buy'?state.cash:(state.holdings[current]||0)*c.p;document.getElementById('amount').value=((available*percent/100)/c.p).toFixed(8);calcTotal()}
+function placeOrder(){if(current==='USDT')return toast('Choose BTC, ETH, SOL or BNB.');const c=asset(current),a=Number(document.getElementById('amount').value),gross=a*c.p,fee=gross*FEE;if(!Number.isFinite(a)||a<=0)return toast('Enter a valid amount.');if(side==='buy'){if(gross+fee>state.cash+1e-8)return toast('Insufficient USD balance including fee.');state.cash-=gross+fee;state.holdings[current]=(state.holdings[current]||0)+a}else{if(a>(state.holdings[current]||0)+1e-10)return toast('Insufficient '+current+' balance.');state.holdings[current]-=a;state.cash+=gross-fee}state.history.unshift({side:side.toUpperCase(),symbol:current,qty:a,total:gross,fee,date:new Date().toLocaleString()});save();renderWallet();document.getElementById('amount').value='';calcTotal();toast((side==='buy'?'Bought ':'Sold ')+qty(a)+' '+current+' in demo mode.')}
+function copyReferral(){if(navigator.clipboard?.writeText){navigator.clipboard.writeText('NOVEXA2026').then(()=>toast('Referral code copied.')).catch(()=>toast('Referral code: NOVEXA2026'))}else toast('Referral code: NOVEXA2026')}
+async function refreshPrices(){try{const ids='bitcoin,ethereum,solana,binancecoin,tether';const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids+'&price_change_percentage=24h');if(!r.ok)throw Error('Market data temporarily unavailable');const data=await r.json(),map={bitcoin:'BTC',ethereum:'ETH',solana:'SOL',binancecoin:'BNB',tether:'USDT'};data.forEach(d=>{const c=asset(map[d.id]);if(c&&Number.isFinite(d.current_price)){c.p=d.current_price;c.c=d.price_change_percentage_24h||0}});renderAll()}catch(e){console.info('Using built-in demo prices:',e.message)}}
+function renderAll(){renderStrip();renderHome();renderMarkets();renderWallet();if(document.getElementById('trade').classList.contains('active'))changePair()}
+// Expose handlers for the HTML onclick attributes.
+Object.assign(window,{money,toast,renderMarkets,setMarketTab,renderWallet,showPage,showAuth,selectTrade,changePair,setSide,calcTotal,setAmount,placeOrder,copyReferral});
+document.addEventListener('DOMContentLoaded',()=>{renderAll();changePair();setInterval(refreshPrices,60000);refreshPrices()});
 </script>
-</script>
-
 </body>
 </html>
