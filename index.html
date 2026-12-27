@@ -1083,6 +1083,7 @@ async function loadPrices() {
 let chartInterval = '60';
 
 function renderTradingViewChart() {
+
   const container = document.getElementById('tradingViewChart');
   const pair = document.getElementById('pair');
 
@@ -1103,6 +1104,22 @@ function renderTradingViewChart() {
 
   container.innerHTML = '';
 
+  const wrapper = document.createElement('div');
+
+  wrapper.className = 'tradingview-widget-container';
+
+  wrapper.style.width = '100%';
+  wrapper.style.height = '100%';
+
+  const chart = document.createElement('div');
+
+  chart.className = 'tradingview-widget-container__widget';
+
+  chart.style.width = '100%';
+  chart.style.height = '100%';
+
+  wrapper.appendChild(chart);
+
   const widget = document.createElement('script');
 
   widget.type = 'text/javascript';
@@ -1112,6 +1129,7 @@ function renderTradingViewChart() {
     'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
 
   widget.innerHTML = JSON.stringify({
+
     autosize: true,
     symbol: selectedSymbol,
     interval: chartInterval,
@@ -1130,9 +1148,12 @@ function renderTradingViewChart() {
     gridColor: 'rgba(255,255,255,0.05)',
     withdateranges: true,
     support_host: 'https://www.tradingview.com'
+
   });
 
-  container.appendChild(widget);
+  wrapper.appendChild(widget);
+
+  container.appendChild(wrapper);
 }
 
 function setChartInterval(interval, button) {
