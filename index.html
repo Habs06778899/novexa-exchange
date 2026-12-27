@@ -1309,7 +1309,36 @@ function setChartInterval(interval, button) {
 
   renderTradingViewChart();
 }
-  
+  function updateOrderEstimate() {
+
+  const amount = Number(
+    document.getElementById('amount').value
+  );
+
+  const pair = document.getElementById('pair').value;
+
+  const symbol = pair.split('/')[0].trim();
+
+  const coin = coins.find(c =>
+    c.symbol.toUpperCase() === symbol
+  );
+
+  const price = coin ? prices[coin.id]?.usd : null;
+
+  const output = document.getElementById(
+    'estimatedQuantity'
+  );
+
+  if (!output) return;
+
+  if (!amount || amount <= 0 || !price) {
+    output.textContent = '0.00000000';
+    return;
+  }
+
+  output.textContent =
+    (amount / price).toFixed(8) + ' ' + symbol;
+}
 function tradeDemo(side) {
   const amount = Number(document.getElementById('amount').value);
   const pair = document.getElementById('pair').value;
