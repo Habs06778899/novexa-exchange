@@ -1075,6 +1075,7 @@ renderTradingViewChart();
 
   if (priceDisplay) {
     priceDisplay.textContent = money(prices[coin.id].usd);
+  updateOrderEstimate();
   }
 }
 
