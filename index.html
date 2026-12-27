@@ -1039,6 +1039,7 @@ function updateTradePair() {
   if (title) title.textContent = selectedPair;
   if (chartTitle) chartTitle.textContent = selectedPair;
 renderTradingViewChart();
+  renderOrderBook();
   if (!coin || !prices[coin.id]) {
     if (priceDisplay) priceDisplay.textContent = 'Price unavailable';
     return;
