@@ -1311,6 +1311,48 @@ function setChartInterval(interval, button) {
   output.textContent =
     (amount / price).toFixed(8) + ' ' + symbol;
 }
+  function renderOrderBook() {
+  const pair = document.getElementById('pair');
+  if (!pair) return;
+
+  const symbol = pair.value.split('/')[0].trim().toUpperCase();
+  const coin = coins.find(c => c.symbol.toUpperCase() === symbol);
+  const price = coin ? prices[coin.id]?.usd : null;
+
+  if (!price) return;
+
+  const quantities = [0.025, 0.018, 0.032];
+
+  const sellHTML = [3, 2, 1].map((offset, i) => {
+    const level = price * (1 + offset * 0.001);
+    const total = level * quantities[i];
+
+    return `
+      <div class="order-row sell-order">
+        <span>${money(level)}</span>
+        <span>${quantities[i].toFixed(4)}</span>
+        <span>${money(total)}</span>
+      </div>`;
+  }).join('');
+
+  const buyHTML = [1, 2, 3].map((offset, i) => {
+    const level = price * (1 - offset * 0.001);
+    const total = level * quantities[i];
+
+    return `
+      <div class="order-row buy-order">
+        <span>${money(level)}</span>
+        <span>${quantities[i].toFixed(4)}</span>
+        <span>${money(total)}</span>
+      </div>`;
+  }).join('');
+
+  document.getElementById('sellOrders').innerHTML = sellHTML;
+  document.getElementById('buyOrders').innerHTML = buyHTML;
+
+  document.getElementById('orderSpread').textContent =
+    money(price * 0.002);
+}
 function tradeDemo(side) {
   const amount = Number(document.getElementById('amount').value);
   const pair = document.getElementById('pair').value;
