@@ -1080,7 +1080,25 @@ async function loadPrices() {
 
     renderMarkets();
     updateTradePair();
-let chartInterval = '60';
+
+  } catch (error) {
+    console.error('NOVEXA market error:', error);
+
+    const message =
+      'Market prices temporarily unavailable. Please refresh shortly.';
+
+    const home = document.getElementById('homeMarkets');
+    const market = document.getElementById('allMarkets');
+
+    if (home) home.textContent = message;
+    if (market) market.textContent = message;
+
+    const updated = document.getElementById('lastUpdated');
+    if (updated) updated.textContent = 'Unable to update prices';
+  }
+}
+
+  let chartInterval = '60';
 
 function renderTradingViewChart() {
 
@@ -1166,23 +1184,7 @@ function setChartInterval(interval, button) {
 
   renderTradingViewChart();
 }
-  } catch (error) {
-    console.error('NOVEXA market error:', error);
-
-    const message =
-      'Market prices temporarily unavailable. Please refresh shortly.';
-
-    const home = document.getElementById('homeMarkets');
-    const market = document.getElementById('allMarkets');
-
-    if (home) home.textContent = message;
-    if (market) market.textContent = message;
-
-    const updated = document.getElementById('lastUpdated');
-    if (updated) updated.textContent = 'Unable to update prices';
-  }
-}
-
+  
 function tradeDemo(side) {
   const amount = Number(document.getElementById('amount').value);
   const pair = document.getElementById('pair').value;
