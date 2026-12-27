@@ -596,9 +596,59 @@ input{
   <div id="homeMarkets"></div>
 
   <div class="section-title">
-    <h2>Explore NOVEXA</h2>
+  <h2>Place an order</h2>
+</div>
+
+<div class="order-panel">
+
+  <div class="order-type">
+    <button type="button" class="order-tab active">
+      Buy
+    </button>
+
+    <button type="button" class="order-tab">
+      Sell
+    </button>
   </div>
 
+  <div class="order-balance">
+    <span>Available demo balance</span>
+    <strong>$12,845.60</strong>
+  </div>
+
+  <label class="order-input-label">
+    Amount (USDT)
+  </label>
+
+  <input
+    id="amount"
+    type="number"
+    min="0"
+    step="any"
+    placeholder="0.00"
+    oninput="updateOrderEstimate()"
+  >
+
+  <div class="order-estimate">
+    <p>Estimated crypto quantity</p>
+    <strong id="estimatedQuantity">0.00000000</strong>
+  </div>
+
+  <div class="trade-buttons">
+
+    <button class="primary buy-button"
+      onclick="tradeDemo('BUY')">
+      Buy
+    </button>
+
+    <button class="primary sell-button"
+      onclick="tradeDemo('SELL')">
+      Sell
+    </button>
+
+  </div>
+
+</div>
   <div class="explore-grid">
     <div class="explore-card" onclick="showPage('markets')">
       <span>📊</span>
